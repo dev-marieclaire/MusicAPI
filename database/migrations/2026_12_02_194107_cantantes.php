@@ -11,11 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        $table->id();
-        $table->string('nombre_artistico')->unique();
-        $table->date('fecha_nacimiento');
-        $table->boolean('activo')->default(true);
-        $table->timestamps();
+        Schema::create('songs', function (Blueprint $table) {
+            $table->id();
+            $table->string('nombre_artistico')->unique();
+            $table->date('fecha_nacimiento');
+            $table->boolean('activo')->default(true);
+            $table->timestamps();
+        });
     }
 
     /**
