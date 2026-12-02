@@ -11,6 +11,6 @@ class Song extends Model
 
     protected $fillable = ['nombre', 'duracion_seg', 'activo', 'cantante_id'];
 
-    public function developer()
-    { return $this->belongsTo(Composer::class); }
+    public function singer()
+    { return $this->belongsTo(Cantante::class, 'cantante_id'); }
 }
