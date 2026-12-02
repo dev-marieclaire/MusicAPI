@@ -9,26 +9,26 @@ class CantanteController extends Controller
 {
     public function readAll()
     {
-        $cantantes = Cantante::get();
+        $cantantes = Cantante::all();
         return response()->json($cantantes);
     }
 
     public function readOne($id)
     {
         $cantante = Cantante::find($id);
-        if (!game) return response()->json(['message' => 'Not found'], 404);
+        if (!$cantante) return response()->json(['message' => 'Not found'], 404);
         return response()->json($cantante);
     }
 
     public function create(Request $request)
     {
         $data = $request->validate([
-            'nombre_artistico' => 'required|string|max:255',
+            'nombre_artistico' => 'required|string|max:255|unique:singers,nombre_artistico',
             'fecha_nacimiento' => 'required'
         ]);
 
         $cantante = Cantante::create($data);
-        return response->json($cantante, 201);
+        return response()->json($cantante, 201);
     }
 
     public function update(Request $request, $id)
