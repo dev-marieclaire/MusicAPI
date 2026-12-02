@@ -11,7 +11,7 @@ Route::get('/songs', function ()
     return view('songs');
 })->name('songs');
 
-Route::get('/composers', function ()
+Route::get('/singers', function ()
 {
-    return view('composers');
-})->name('composers');
+    return view('singers');
+})->name('singers');
