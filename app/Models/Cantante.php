@@ -9,6 +9,8 @@ class Cantante extends Model
 {
     use HasFactory;
 
+    protected $table = 'singers';
+
     protected $fillable = ['nombre_artistico', 'fecha_nacimiento', 'activo'];
 
     public function cantante()
