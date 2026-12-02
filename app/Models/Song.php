@@ -7,4 +7,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Song extends Model
 {
+    use HasFactory;
+
+    protected $fillable = ['nombre', 'duracion_seg', 'activo', 'cantante_id'];
+
+    public function developer()
+    { return $this->belongsTo(Composer::class); }
 }
