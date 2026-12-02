@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('songs', function (Blueprint $table) {
             $table->id();
+            $table->string('nombre')->unique();
+            $table->foreignId('cantante_id')->constrained('cantantes')->onDelete('restrict');
+            $table->integer('duracion_seg')->unsigned();
+            $table->boolean('activo')->default(true);
             $table->timestamps();
         });
     }
