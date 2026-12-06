@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SongController;
 use App\Http\Controllers\CantanteController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -11,6 +12,9 @@ Route::get('/user', function (Request $request) {
 
 Route::prefix('/')->group(function ()
 {
+    Route::post('login', [AuthController::class, 'login']);
+    Route::post('register', [AuthController::class, 'register']);
+
     Route::get('songs', [SongController::class, 'readAll']);
     Route::get('songs/{id}', [SongController::class, 'readOne']);
     Route::post('songs', [SongController::class, 'create']);
