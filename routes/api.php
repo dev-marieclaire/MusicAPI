@@ -17,10 +17,12 @@ Route::middleware('auth:api')->group(function ()
     Route::post('songs', [SongController::class, 'create']);
     Route::put('songs/{id}', [SongController::class, 'update']);
     Route::delete('songs/{id}', [SongController::class, 'delete']);
+    Route::patch('/songs/{id}/toggle-active', [SongController::class, 'toggleActive']);
 
     Route::get('singers', [CantanteController::class, 'readAll']);
     Route::get('singers/{id}', [CantanteController::class, 'readOne']);
     Route::post('singers', [CantanteController::class, 'create']);
     Route::put('singers/{id}', [CantanteController::class, 'update']);
     Route::delete('singers/{id}', [CantanteController::class, 'delete']);
+    Route::patch('/singers/{id}/toggle-active', [CantanteController::class, 'toggleActive']);
 });

@@ -52,4 +52,26 @@ class CantanteController extends Controller
         $cantante->delete();
         return response()->json(['message' => 'Soft deleted']);
     }
+
+    public function toggleActive($id)
+    {
+        $singer = Cantante::find($id);
+
+        if (!$singer) {
+            return response()->json([
+                'mensaje' => 'Cantante no encontrado'
+            ], 404);
+        }
+
+        $singer->update([
+            'activo' => !$singer->activo
+        ]);
+
+        return response()->json([
+            'mensaje' => $singer->activo
+                ? 'Cantante activado correctamente'
+                : 'Cantante desactivado correctamente',
+            'singer' => $singer
+        ], 200);
+    }
 }

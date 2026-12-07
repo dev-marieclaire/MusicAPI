@@ -54,4 +54,26 @@ class SongController extends Controller
         $song->delete();
         return response()->json(['message' => 'Deleted']);
     }
+
+    public function toggleActive($id)
+    {
+        $song = Song::find($id);
+
+        if (!$song) {
+            return response()->json([
+                'mensaje' => 'Canción no encontrada'
+            ], 404);
+        }
+
+        $song->update([
+            'activo' => !$song->activo
+        ]);
+
+        return response()->json([
+            'mensaje' => $song->activo
+                ? 'Canción activada correctamente'
+                : 'Canción desactivada correctamente',
+            'song' => $song
+        ], 200);
+    }
 }
